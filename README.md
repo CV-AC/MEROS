@@ -238,7 +238,7 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 ### High-Resolution Downstream Tasks
 
-Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) with minimal accuracy change** across depth, segmentation, VQA, and matting:
+Without any retraining, **MEROS significantly speeds up inference over FlashAttention-2 (FA2) with minimal accuracy change** across several backbones for depth estimation, segmentation, VQA, and matting:
 
 <div align="center">
 <table align="center">
