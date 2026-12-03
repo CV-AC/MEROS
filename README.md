@@ -240,22 +240,23 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) while staying within ~0.3 points of exact accuracy** across segmentation, matting, depth, and VQA:
 
-| Task | Model & Dataset | Metric | Exact FA2 | MEROS `r=2` | MEROS `r=8` | Speedup (`r=8`) |
-|---|---|---|:-:|:-:|:-:|:-:|
-| **Semantic Segmentation** | DINOv3-B · URUR (5120² whole) | mIoU ↑ | 37.20 | **37.09** | 36.79 | **14.0×** |
-| **Semantic Segmentation** | DINOv3-B · DeepGlobe (2560² whole) | mIoU ↑ | 62.13 | **62.20** | 61.75 | **6.95×** |
-| **Semantic Segmentation** | DINOv2-B · UAVid (2048 px) | mIoU ↑ | 63.67 | **63.62** | 63.33 | **5.37×** |
-| **Semantic Segmentation** | DINOv3-B · UAVid (2048 px) | mIoU ↑ | 59.13 | **59.04** | 58.80 | **5.35×** |
-| **Semantic Segmentation** | DeiT III-L · UAVid (2048 px) | mIoU ↑ | 55.95 | **55.95** | 55.90 | **4.32×** |
-| **Semantic Segmentation** | MAE-L · UAVid (2048 px) | mIoU ↑ | 49.11 | **49.10** | 48.98 | **4.25×** |
-| **Dichotomous Segmentation** | DINOv3-B · DIS-TE (2048 px) | F<sub>β</sub><sup>max</sup> ↑ | .816 | **.815** | .809 | **5.35×** |
-| **Image Matting** | ViTMatte-B · PPM-100 (native ~3K) | SAD ↓ | 35.3 | **35.2** | 35.5 | **3.78×** |
-| **Image Matting** | ViTMatte-B · AIM-500 (native) | SAD ↓ | 14.4 | **14.2** | 14.6 | **2.63×** |
-| **Monocular Depth** | MoGe-3 ViT-G · ETH3D (native 6K) | AbsRel (%) ↓ | 3.26 | **3.26** | 3.29 | **6.75×** |
-| **Monocular Depth** | Depth Anything V2-L · ETH3D (native 6K) | AbsRel (%) ↓ | 4.64 | **4.66** | 4.67 | **7.33×** |
-| **Monocular Depth** | Depth Anything V2-L · Middlebury (native) | AbsRel (%) ↓ | 4.07 | 4.10 | **4.05** | **3.72×** |
-| **Visual QA** | Qwen3-VL-8B (native 8K) | Acc. (%) ↑ | 67.75 | **68.91** | 67.85 | **3.45×** |
-| **Visual QA** | Kimi-VL-A3B (4 MP) | Acc. (%) ↑ | 55.25 | **55.93** | 55.31 | **8.75×** |
+| Task | Model & Dataset | Metric | Exact FA2 | MEROS `r=2` | Speedup (`r=2`) | MEROS `r=8` | Speedup (`r=8`) |
+|---|---|---|:-:|:-:|:-:|:-:|:-:|
+| **Semantic Segmentation** | DINOv3-B · URUR (5120² canvas) | mIoU ↑ | 37.20 | **37.09** | 5.53× | 36.79 | **14.0×** |
+| **Semantic Segmentation** | DINOv3-B · URUR (native 5120²) | mIoU ↑ | 22.68 | **22.66** | 5.53× | 22.51 | **14.0×** |
+| **Semantic Segmentation** | DINOv3-B · DeepGlobe (2560² whole) | mIoU ↑ | 62.13 | **62.20** | 4.23× | 61.75 | **6.95×** |
+| **Semantic Segmentation** | DINOv2-B · UAVid (2048 px) | mIoU ↑ | 63.67 | **63.62** | 3.47× | 63.33 | **5.37×** |
+| **Semantic Segmentation** | DINOv3-B · UAVid (2048 px) | mIoU ↑ | 59.13 | **59.04** | 3.79× | 58.80 | **5.35×** |
+| **Semantic Segmentation** | DeiT III-L · UAVid (2048 px) | mIoU ↑ | 55.95 | **55.95** | 3.04× | 55.90 | **4.32×** |
+| **Semantic Segmentation** | MAE-L · UAVid (2048 px) | mIoU ↑ | 49.11 | **49.10** | 3.03× | 48.98 | **4.25×** |
+| **Dichotomous Segmentation** | DINOv3-B · DIS-TE (2048 px) | F<sub>β</sub><sup>max</sup> ↑ | .816 | **.815** | 3.79× | .809 | **5.35×** |
+| **Image Matting** | ViTMatte-B · PPM-100 (native ~3K) | SAD ↓ | 35.3 | **35.2** | 2.23× | 35.5 | **3.78×** |
+| **Image Matting** | ViTMatte-B · AIM-500 (native) | SAD ↓ | 14.4 | **14.2** | 1.98× | 14.6 | **2.63×** |
+| **Monocular Depth** | MoGe-3 ViT-G · ETH3D (native 6K) | AbsRel (%) ↓ | 3.26 | **3.26** | 2.39× | 3.29 | **6.75×** |
+| **Monocular Depth** | Depth Anything V2-L · ETH3D (native 6K) | AbsRel (%) ↓ | 4.64 | **4.66** | 2.43× | 4.67 | **7.33×** |
+| **Monocular Depth** | Depth Anything V2-L · Middlebury (native) | AbsRel (%) ↓ | 4.07 | 4.10 | 1.94× | **4.05** | **3.72×** |
+| **Visual QA** | Qwen3-VL-8B (native 8K) | Acc. (%) ↑ | 67.75 | **68.91** | 1.54× | 67.85 | **3.45×** |
+| **Visual QA** | Kimi-VL-A3B (4 MP) | Acc. (%) ↑ | 55.25 | **55.93** | 7.10× | 55.31 | **8.75×** |
 
 Across all 17 semantic segmentation settings in Table 3 (7 backbones, including Cityscapes), MEROS `r = 8` stays within a median ΔmIoU of −0.33 at 4.33× median backbone speedup.
 
