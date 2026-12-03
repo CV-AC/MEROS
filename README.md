@@ -140,7 +140,7 @@ On NVIDIA H200, you can use MEROS in two ways on high-resolution images: run **s
 ### Faster Inference at the Same Resolution
 
 <p align="center">
-  <img src="assets/results_same_res.jpg" width="100%" alt="Faster inference at the same resolution on NVIDIA H200 across 4K Depth Anything V2-L on UnrealStereo4K (4.67x faster, AbsRel 10.89% to 9.90%), 6K MoGe-3 ViT-G on ETH3D (6.75x faster, AbsRel 2.51% to 2.37%), and native-resolution ViTMatte-B alpha matting (2.09x faster and 4.9x lower SAD than trained MEMatte-B)">
+  <img src="assets/results_same_res.jpg" width="100%" alt="Faster inference at the same resolution on NVIDIA H200 across 6K Depth Anything V2-L on ETH3D (7.33x faster, AbsRel 2.80% to 2.93%), 6K MoGe-3 ViT-G on ETH3D (6.75x faster, AbsRel 3.44% to 3.46%), and native-resolution ViTMatte-B alpha matting on AIM-500 (2.09x faster and 4.9x lower SAD than trained MEMatte-B)">
 </p>
 
 ### Higher Resolution and Accuracy in Equal or Less Time
@@ -291,15 +291,15 @@ Without retraining, **MEROS significantly accelerates inference over FlashAttent
       <td align="left"><strong>Dichotomous<br>Segmentation</strong></td>
       <td align="left">DINOv3-B · DIS-TE (2048 px)</td>
       <td align="center">F<sub>β</sub><sup>max</sup> ↑</td>
-      <td align="center">.816</td>
-      <td align="center"><strong>.815</strong></td>
+      <td align="center">0.816</td>
+      <td align="center"><strong>0.815</strong></td>
       <td align="center">3.79×</td>
-      <td align="center">.809</td>
+      <td align="center">0.809</td>
       <td align="center"><strong>5.35×</strong></td>
     </tr>
     <tr>
       <td rowspan="2" align="left"><strong>Visual QA</strong></td>
-      <td align="left">Qwen3-VL-8B (native 8K)</td>
+      <td align="left">Qwen3-VL-8B · HR-Bench 8K (native)</td>
       <td align="center">Acc. (%) ↑</td>
       <td align="center">67.75</td>
       <td align="center"><strong>68.91</strong></td>
@@ -308,7 +308,7 @@ Without retraining, **MEROS significantly accelerates inference over FlashAttent
       <td align="center"><strong>3.45×</strong></td>
     </tr>
     <tr>
-      <td align="left">Kimi-VL-A3B (4 MP)</td>
+      <td align="left">Kimi-VL-A3B · HR-Bench 8K (4 MP)</td>
       <td align="center">Acc. (%) ↑</td>
       <td align="center">55.25</td>
       <td align="center"><strong>55.93</strong></td>
@@ -355,7 +355,7 @@ Without retraining, **MEROS significantly accelerates inference over FlashAttent
       <td align="center"><strong>14.0×</strong></td>
     </tr>
     <tr>
-      <td align="left">DINOv3-B · DeepGlobe (2560² whole)</td>
+      <td align="left">DINOv3-B · DeepGlobe (2560² canvas)</td>
       <td align="center">mIoU ↑</td>
       <td align="center">62.13</td>
       <td align="center"><strong>62.20</strong></td>
