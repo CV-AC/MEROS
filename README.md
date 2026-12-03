@@ -247,11 +247,12 @@ Without retraining, **MEROS significantly accelerates inference over FlashAttent
       <th rowspan="2" align="left">Task</th>
       <th rowspan="2" align="left">Model &amp; Dataset</th>
       <th rowspan="2" align="center">Metric</th>
-      <th rowspan="2" align="center">Exact FA2</th>
+      <th align="center">FA2</th>
       <th colspan="2" align="center">MEROS <code>r = 2</code></th>
       <th colspan="2" align="center">MEROS <code>r = 8</code></th>
     </tr>
     <tr>
+      <th align="center">Metric</th>
       <th align="center">Metric</th>
       <th align="center">Speedup</th>
       <th align="center">Metric</th>
