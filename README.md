@@ -240,9 +240,14 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 while staying within ~0.3 points of exact accuracy** across segmentation, matting, depth, and VQA:
 
-| Task | Model & Dataset | Metric | Exact | MEROS `r=2` | MEROS `r=8` | Avg. Task Speedup |
+| Task | Model & Dataset | Metric | Exact | MEROS `r=2` | MEROS `r=8` | Speedup (`r=8`) |
 |---|---|---|:-:|:-:|:-:|:-:|
-| **Semantic Segmentation** | 7 backbones · 17 settings (UAVid, Cityscapes, DeepGlobe, URUR) | Median ΔmIoU ↑ | 0.00 | **−0.07** | −0.33 | **4.33×** |
+| **Semantic Segmentation** | DINOv3-B · URUR (5120² whole) | mIoU ↑ | 37.20 | **37.09** | 36.79 | **14.0×** |
+| **Semantic Segmentation** | DINOv3-B · DeepGlobe (2560² whole) | mIoU ↑ | 62.13 | **62.20** | 61.75 | **6.95×** |
+| **Semantic Segmentation** | DINOv2-B · UAVid (2048 px) | mIoU ↑ | 63.67 | **63.62** | 63.33 | **5.37×** |
+| **Semantic Segmentation** | DINOv3-B · UAVid (2048 px) | mIoU ↑ | 59.13 | **59.04** | 58.80 | **5.35×** |
+| **Semantic Segmentation** | DeiT III-L · UAVid (2048 px) | mIoU ↑ | 55.95 | **55.95** | 55.90 | **4.32×** |
+| **Semantic Segmentation** | MAE-L · UAVid (2048 px) | mIoU ↑ | 49.11 | **49.10** | 48.98 | **4.25×** |
 | **Dichotomous Segmentation** | DINOv3-B · DIS-TE (2048 px) | F<sub>β</sub><sup>max</sup> ↑ | .816 | **.815** | .809 | **5.35×** |
 | **Image Matting** | ViTMatte-B · PPM-100 (native ~3K) | SAD ↓ | 35.3 | **35.2** | 35.5 | **3.78×** |
 | **Image Matting** | ViTMatte-B · AIM-500 (native) | SAD ↓ | 14.4 | **14.2** | 14.6 | **2.63×** |
@@ -251,6 +256,8 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
 | **Monocular Depth** | Depth Anything V2-L · Middlebury (native) | AbsRel (%) ↓ | 4.07 | 4.10 | **4.05** | **3.72×** |
 | **Visual QA** | Qwen3-VL-8B (native 8K) | Acc. (%) ↑ | 67.75 | **68.91** | 67.85 | **3.45×** |
 | **Visual QA** | Kimi-VL-A3B (4 MP) | Acc. (%) ↑ | 55.25 | **55.93** | 55.31 | **8.75×** |
+
+Across all 17 semantic segmentation settings in Table 3 (7 backbones, including Cityscapes), MEROS `r = 8` stays within a median ΔmIoU of −0.33 at 4.33× median backbone speedup.
 
 ---
 
