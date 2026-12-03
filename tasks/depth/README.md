@@ -47,7 +47,7 @@ python tasks/depth/eval.py --model moge --repo /path/MoGe --weights Ruicheng/mog
     --dataset eth3d --data /path/eth3d --limit 10 --r 2 4 8 --out moge_eth3d.json
 ```
 
-Protocol (matching Table 7 and Appendix Table 10 of the paper):
+Protocol (matching Table 7 and Appendix Table 17 of the paper):
 
 * **Input grids**: Middlebury uses the nearest multiple of `224 px` per side (up to 29,952 tokens); ETH3D uses a fixed
   `288 × 448` grid (`4032 × 6272 px`, 129,024 tokens, transposed for portrait images).
