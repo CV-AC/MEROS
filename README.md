@@ -238,7 +238,7 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 ### High-Resolution Downstream Tasks
 
-Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) with minimal accuracy change** across segmentation, matting, depth, and VQA:
+Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) with minimal accuracy change** across depth, segmentation, VQA, and matting:
 
 <div align="center">
 <table align="center">
@@ -259,6 +259,82 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td rowspan="3" align="left"><strong>Monocular<br>Depth</strong></td>
+      <td align="left">MoGe-3 ViT-G · ETH3D (native 6K)</td>
+      <td align="center">AbsRel (%) ↓</td>
+      <td align="center">3.26</td>
+      <td align="center"><strong>3.26</strong></td>
+      <td align="center">2.39×</td>
+      <td align="center">3.29</td>
+      <td align="center"><strong>6.75×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Depth Anything V2-L · ETH3D (native 6K)</td>
+      <td align="center">AbsRel (%) ↓</td>
+      <td align="center">4.64</td>
+      <td align="center"><strong>4.66</strong></td>
+      <td align="center">2.43×</td>
+      <td align="center">4.67</td>
+      <td align="center"><strong>7.33×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Depth Anything V2-L · Middlebury (native)</td>
+      <td align="center">AbsRel (%) ↓</td>
+      <td align="center">4.07</td>
+      <td align="center">4.10</td>
+      <td align="center">1.94×</td>
+      <td align="center"><strong>4.05</strong></td>
+      <td align="center"><strong>3.72×</strong></td>
+    </tr>
+    <tr>
+      <td align="left"><strong>Dichotomous<br>Segmentation</strong></td>
+      <td align="left">DINOv3-B · DIS-TE (2048 px)</td>
+      <td align="center">F<sub>β</sub><sup>max</sup> ↑</td>
+      <td align="center">.816</td>
+      <td align="center"><strong>.815</strong></td>
+      <td align="center">3.79×</td>
+      <td align="center">.809</td>
+      <td align="center"><strong>5.35×</strong></td>
+    </tr>
+    <tr>
+      <td rowspan="2" align="left"><strong>Visual QA</strong></td>
+      <td align="left">Qwen3-VL-8B (native 8K)</td>
+      <td align="center">Acc. (%) ↑</td>
+      <td align="center">67.75</td>
+      <td align="center"><strong>68.91</strong></td>
+      <td align="center">1.54×</td>
+      <td align="center">67.85</td>
+      <td align="center"><strong>3.45×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Kimi-VL-A3B (4 MP)</td>
+      <td align="center">Acc. (%) ↑</td>
+      <td align="center">55.25</td>
+      <td align="center"><strong>55.93</strong></td>
+      <td align="center">7.10×</td>
+      <td align="center">55.31</td>
+      <td align="center"><strong>8.75×</strong></td>
+    </tr>
+    <tr>
+      <td rowspan="2" align="left"><strong>Image<br>Matting</strong></td>
+      <td align="left">ViTMatte-B · PPM-100 (native ~3K)</td>
+      <td align="center">SAD ↓</td>
+      <td align="center">35.3</td>
+      <td align="center"><strong>35.2</strong></td>
+      <td align="center">2.23×</td>
+      <td align="center">35.5</td>
+      <td align="center"><strong>3.78×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">ViTMatte-B · AIM-500 (native)</td>
+      <td align="center">SAD ↓</td>
+      <td align="center">14.4</td>
+      <td align="center"><strong>14.2</strong></td>
+      <td align="center">1.98×</td>
+      <td align="center">14.6</td>
+      <td align="center"><strong>2.63×</strong></td>
+    </tr>
     <tr>
       <td rowspan="7" align="left"><strong>Semantic<br>Segmentation</strong></td>
       <td align="left">DINOv3-B · URUR (5120² canvas)</td>
@@ -322,82 +398,6 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
       <td align="center">3.03×</td>
       <td align="center">48.98</td>
       <td align="center"><strong>4.25×</strong></td>
-    </tr>
-    <tr>
-      <td align="left"><strong>Dichotomous<br>Segmentation</strong></td>
-      <td align="left">DINOv3-B · DIS-TE (2048 px)</td>
-      <td align="center">F<sub>β</sub><sup>max</sup> ↑</td>
-      <td align="center">.816</td>
-      <td align="center"><strong>.815</strong></td>
-      <td align="center">3.79×</td>
-      <td align="center">.809</td>
-      <td align="center"><strong>5.35×</strong></td>
-    </tr>
-    <tr>
-      <td rowspan="2" align="left"><strong>Image<br>Matting</strong></td>
-      <td align="left">ViTMatte-B · PPM-100 (native ~3K)</td>
-      <td align="center">SAD ↓</td>
-      <td align="center">35.3</td>
-      <td align="center"><strong>35.2</strong></td>
-      <td align="center">2.23×</td>
-      <td align="center">35.5</td>
-      <td align="center"><strong>3.78×</strong></td>
-    </tr>
-    <tr>
-      <td align="left">ViTMatte-B · AIM-500 (native)</td>
-      <td align="center">SAD ↓</td>
-      <td align="center">14.4</td>
-      <td align="center"><strong>14.2</strong></td>
-      <td align="center">1.98×</td>
-      <td align="center">14.6</td>
-      <td align="center"><strong>2.63×</strong></td>
-    </tr>
-    <tr>
-      <td rowspan="3" align="left"><strong>Monocular<br>Depth</strong></td>
-      <td align="left">MoGe-3 ViT-G · ETH3D (native 6K)</td>
-      <td align="center">AbsRel (%) ↓</td>
-      <td align="center">3.26</td>
-      <td align="center"><strong>3.26</strong></td>
-      <td align="center">2.39×</td>
-      <td align="center">3.29</td>
-      <td align="center"><strong>6.75×</strong></td>
-    </tr>
-    <tr>
-      <td align="left">Depth Anything V2-L · ETH3D (native 6K)</td>
-      <td align="center">AbsRel (%) ↓</td>
-      <td align="center">4.64</td>
-      <td align="center"><strong>4.66</strong></td>
-      <td align="center">2.43×</td>
-      <td align="center">4.67</td>
-      <td align="center"><strong>7.33×</strong></td>
-    </tr>
-    <tr>
-      <td align="left">Depth Anything V2-L · Middlebury (native)</td>
-      <td align="center">AbsRel (%) ↓</td>
-      <td align="center">4.07</td>
-      <td align="center">4.10</td>
-      <td align="center">1.94×</td>
-      <td align="center"><strong>4.05</strong></td>
-      <td align="center"><strong>3.72×</strong></td>
-    </tr>
-    <tr>
-      <td rowspan="2" align="left"><strong>Visual QA</strong></td>
-      <td align="left">Qwen3-VL-8B (native 8K)</td>
-      <td align="center">Acc. (%) ↑</td>
-      <td align="center">67.75</td>
-      <td align="center"><strong>68.91</strong></td>
-      <td align="center">1.54×</td>
-      <td align="center">67.85</td>
-      <td align="center"><strong>3.45×</strong></td>
-    </tr>
-    <tr>
-      <td align="left">Kimi-VL-A3B (4 MP)</td>
-      <td align="center">Acc. (%) ↑</td>
-      <td align="center">55.25</td>
-      <td align="center"><strong>55.93</strong></td>
-      <td align="center">7.10×</td>
-      <td align="center">55.31</td>
-      <td align="center"><strong>8.75×</strong></td>
     </tr>
   </tbody>
 </table>
