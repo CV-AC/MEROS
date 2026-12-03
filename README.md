@@ -238,25 +238,160 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 ### High-Resolution Downstream Tasks
 
-Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) while staying within ~0.3 points of exact accuracy** across segmentation, matting, depth, and VQA:
+Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) with less than 0.5 points of accuracy change** across segmentation, matting, depth, and VQA:
 
-| Task | Model & Dataset | Metric | Exact FA2 | MEROS `r=2` | Speedup (`r=2`) | MEROS `r=8` | Speedup (`r=8`) |
-|---|---|---|:-:|:-:|:-:|:-:|:-:|
-| **Semantic Segmentation** | DINOv3-B · URUR (5120² canvas) | mIoU ↑ | 37.20 | **37.09** | 5.53× | 36.79 | **14.0×** |
-| **Semantic Segmentation** | DINOv3-B · URUR (native 5120²) | mIoU ↑ | 22.68 | **22.66** | 5.53× | 22.51 | **14.0×** |
-| **Semantic Segmentation** | DINOv3-B · DeepGlobe (2560² whole) | mIoU ↑ | 62.13 | **62.20** | 4.23× | 61.75 | **6.95×** |
-| **Semantic Segmentation** | DINOv2-B · UAVid (2048 px) | mIoU ↑ | 63.67 | **63.62** | 3.47× | 63.33 | **5.37×** |
-| **Semantic Segmentation** | DINOv3-B · UAVid (2048 px) | mIoU ↑ | 59.13 | **59.04** | 3.79× | 58.80 | **5.35×** |
-| **Semantic Segmentation** | DeiT III-L · UAVid (2048 px) | mIoU ↑ | 55.95 | **55.95** | 3.04× | 55.90 | **4.32×** |
-| **Semantic Segmentation** | MAE-L · UAVid (2048 px) | mIoU ↑ | 49.11 | **49.10** | 3.03× | 48.98 | **4.25×** |
-| **Dichotomous Segmentation** | DINOv3-B · DIS-TE (2048 px) | F<sub>β</sub><sup>max</sup> ↑ | .816 | **.815** | 3.79× | .809 | **5.35×** |
-| **Image Matting** | ViTMatte-B · PPM-100 (native ~3K) | SAD ↓ | 35.3 | **35.2** | 2.23× | 35.5 | **3.78×** |
-| **Image Matting** | ViTMatte-B · AIM-500 (native) | SAD ↓ | 14.4 | **14.2** | 1.98× | 14.6 | **2.63×** |
-| **Monocular Depth** | MoGe-3 ViT-G · ETH3D (native 6K) | AbsRel (%) ↓ | 3.26 | **3.26** | 2.39× | 3.29 | **6.75×** |
-| **Monocular Depth** | Depth Anything V2-L · ETH3D (native 6K) | AbsRel (%) ↓ | 4.64 | **4.66** | 2.43× | 4.67 | **7.33×** |
-| **Monocular Depth** | Depth Anything V2-L · Middlebury (native) | AbsRel (%) ↓ | 4.07 | 4.10 | 1.94× | **4.05** | **3.72×** |
-| **Visual QA** | Qwen3-VL-8B (native 8K) | Acc. (%) ↑ | 67.75 | **68.91** | 1.54× | 67.85 | **3.45×** |
-| **Visual QA** | Kimi-VL-A3B (4 MP) | Acc. (%) ↑ | 55.25 | **55.93** | 7.10× | 55.31 | **8.75×** |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Task</th>
+      <th rowspan="2" align="left">Model &amp; Dataset</th>
+      <th rowspan="2" align="center">Metric</th>
+      <th rowspan="2" align="center">Exact FA2</th>
+      <th colspan="2" align="center">MEROS <code>r = 2</code></th>
+      <th colspan="2" align="center">MEROS <code>r = 8</code></th>
+    </tr>
+    <tr>
+      <th align="center">Score</th>
+      <th align="center">Speedup</th>
+      <th align="center">Score</th>
+      <th align="center">Speedup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="7" align="left"><strong>Semantic<br>Segmentation</strong></td>
+      <td align="left">DINOv3-B · URUR (5120² canvas)</td>
+      <td rowspan="7" align="center">mIoU ↑</td>
+      <td align="center">37.20</td>
+      <td align="center"><strong>37.09</strong></td>
+      <td align="center">5.53×</td>
+      <td align="center">36.79</td>
+      <td align="center"><strong>14.0×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">DINOv3-B · URUR (native 5120²)</td>
+      <td align="center">22.68</td>
+      <td align="center"><strong>22.66</strong></td>
+      <td align="center">5.53×</td>
+      <td align="center">22.51</td>
+      <td align="center"><strong>14.0×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">DINOv3-B · DeepGlobe (2560² whole)</td>
+      <td align="center">62.13</td>
+      <td align="center"><strong>62.20</strong></td>
+      <td align="center">4.23×</td>
+      <td align="center">61.75</td>
+      <td align="center"><strong>6.95×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">DINOv2-B · UAVid (2048 px)</td>
+      <td align="center">63.67</td>
+      <td align="center"><strong>63.62</strong></td>
+      <td align="center">3.47×</td>
+      <td align="center">63.33</td>
+      <td align="center"><strong>5.37×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">DINOv3-B · UAVid (2048 px)</td>
+      <td align="center">59.13</td>
+      <td align="center"><strong>59.04</strong></td>
+      <td align="center">3.79×</td>
+      <td align="center">58.80</td>
+      <td align="center"><strong>5.35×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">DeiT III-L · UAVid (2048 px)</td>
+      <td align="center">55.95</td>
+      <td align="center"><strong>55.95</strong></td>
+      <td align="center">3.04×</td>
+      <td align="center">55.90</td>
+      <td align="center"><strong>4.32×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">MAE-L · UAVid (2048 px)</td>
+      <td align="center">49.11</td>
+      <td align="center"><strong>49.10</strong></td>
+      <td align="center">3.03×</td>
+      <td align="center">48.98</td>
+      <td align="center"><strong>4.25×</strong></td>
+    </tr>
+    <tr>
+      <td align="left"><strong>Dichotomous<br>Segmentation</strong></td>
+      <td align="left">DINOv3-B · DIS-TE (2048 px)</td>
+      <td align="center">F<sub>β</sub><sup>max</sup> ↑</td>
+      <td align="center">.816</td>
+      <td align="center"><strong>.815</strong></td>
+      <td align="center">3.79×</td>
+      <td align="center">.809</td>
+      <td align="center"><strong>5.35×</strong></td>
+    </tr>
+    <tr>
+      <td rowspan="2" align="left"><strong>Image<br>Matting</strong></td>
+      <td align="left">ViTMatte-B · PPM-100 (native ~3K)</td>
+      <td rowspan="2" align="center">SAD ↓</td>
+      <td align="center">35.3</td>
+      <td align="center"><strong>35.2</strong></td>
+      <td align="center">2.23×</td>
+      <td align="center">35.5</td>
+      <td align="center"><strong>3.78×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">ViTMatte-B · AIM-500 (native)</td>
+      <td align="center">14.4</td>
+      <td align="center"><strong>14.2</strong></td>
+      <td align="center">1.98×</td>
+      <td align="center">14.6</td>
+      <td align="center"><strong>2.63×</strong></td>
+    </tr>
+    <tr>
+      <td rowspan="3" align="left"><strong>Monocular<br>Depth</strong></td>
+      <td align="left">MoGe-3 ViT-G · ETH3D (native 6K)</td>
+      <td rowspan="3" align="center">AbsRel (%) ↓</td>
+      <td align="center">3.26</td>
+      <td align="center"><strong>3.26</strong></td>
+      <td align="center">2.39×</td>
+      <td align="center">3.29</td>
+      <td align="center"><strong>6.75×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Depth Anything V2-L · ETH3D (native 6K)</td>
+      <td align="center">4.64</td>
+      <td align="center"><strong>4.66</strong></td>
+      <td align="center">2.43×</td>
+      <td align="center">4.67</td>
+      <td align="center"><strong>7.33×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Depth Anything V2-L · Middlebury (native)</td>
+      <td align="center">4.07</td>
+      <td align="center">4.10</td>
+      <td align="center">1.94×</td>
+      <td align="center"><strong>4.05</strong></td>
+      <td align="center"><strong>3.72×</strong></td>
+    </tr>
+    <tr>
+      <td rowspan="2" align="left"><strong>Visual QA</strong></td>
+      <td align="left">Qwen3-VL-8B (native 8K)</td>
+      <td rowspan="2" align="center">Acc. (%) ↑</td>
+      <td align="center">67.75</td>
+      <td align="center"><strong>68.91</strong></td>
+      <td align="center">1.54×</td>
+      <td align="center">67.85</td>
+      <td align="center"><strong>3.45×</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Kimi-VL-A3B (4 MP)</td>
+      <td align="center">55.25</td>
+      <td align="center"><strong>55.93</strong></td>
+      <td align="center">7.10×</td>
+      <td align="center">55.31</td>
+      <td align="center"><strong>8.75×</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 Across all 17 semantic segmentation settings in Table 3 (7 backbones, including Cityscapes), MEROS `r = 8` stays within a median ΔmIoU of −0.33 at 4.33× median backbone speedup.
 
