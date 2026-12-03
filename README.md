@@ -404,8 +404,6 @@ Without retraining, **MEROS significantly accelerates inference over FlashAttent
 </table>
 </div>
 
-Across all 17 semantic segmentation settings in Table 3 (7 backbones, including Cityscapes), MEROS `r = 8` stays within a median ΔmIoU of −0.33 at 4.33× median backbone speedup.
-
 ---
 
 ## Environment & Installation
