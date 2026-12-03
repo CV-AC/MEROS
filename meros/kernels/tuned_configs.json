@@ -1,0 +1,232 @@
+[
+ {
+  "module": "meros.kernels.tma_r8",
+  "name": "_meros_r8_tma_fwd",
+  "keys": [
+   "WINDOW",
+   "P",
+   "SPECIAL",
+   "D",
+   "WCOLS",
+   "POOL"
+  ],
+  "rows": [
+   {
+    "key": [
+     16,
+     512,
+     5,
+     64,
+     4,
+     16
+    ],
+    "kwargs": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 64
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     2048,
+     5,
+     64,
+     8,
+     32
+    ],
+    "kwargs": {
+     "BLOCK_M": 128,
+     "BLOCK_N": 64
+    },
+    "num_warps": 8,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     8192,
+     5,
+     64,
+     16,
+     64
+    ],
+    "kwargs": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 128
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   }
+  ]
+ },
+ {
+  "module": "meros.kernels.tma_multislot",
+  "name": "_spatial_attn_tma_fwd",
+  "keys": [
+   "WINDOW",
+   "P",
+   "SPECIAL",
+   "D",
+   "SAMPLES_PER_CELL",
+   "GRID_ROWS",
+   "GRID_COLS"
+  ],
+  "rows": [
+   {
+    "key": [
+     16,
+     2048,
+     5,
+     64,
+     8,
+     64,
+     64
+    ],
+    "kwargs": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 64
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     1024,
+     5,
+     64,
+     4,
+     64,
+     64
+    ],
+    "kwargs": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 64
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     512,
+     5,
+     64,
+     2,
+     64,
+     64
+    ],
+    "kwargs": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 64
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     8192,
+     5,
+     64,
+     8,
+     128,
+     128
+    ],
+    "kwargs": {
+     "BLOCK_M": 128,
+     "BLOCK_N": 128
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     4096,
+     5,
+     64,
+     4,
+     128,
+     128
+    ],
+    "kwargs": {
+     "BLOCK_M": 128,
+     "BLOCK_N": 64
+    },
+    "num_warps": 8,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     2048,
+     5,
+     64,
+     2,
+     128,
+     128
+    ],
+    "kwargs": {
+     "BLOCK_M": 128,
+     "BLOCK_N": 64
+    },
+    "num_warps": 8,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     32768,
+     5,
+     64,
+     8,
+     256,
+     256
+    ],
+    "kwargs": {
+     "BLOCK_M": 128,
+     "BLOCK_N": 128
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     16384,
+     5,
+     64,
+     4,
+     256,
+     256
+    ],
+    "kwargs": {
+     "BLOCK_M": 128,
+     "BLOCK_N": 64
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   },
+   {
+    "key": [
+     16,
+     8192,
+     5,
+     64,
+     2,
+     256,
+     256
+    ],
+    "kwargs": {
+     "BLOCK_M": 64,
+     "BLOCK_N": 128
+    },
+    "num_warps": 4,
+    "num_stages": 3
+   }
+  ]
+ }
+]

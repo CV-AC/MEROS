@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meros-attention"
+version = "1.0.0"
+description = "MEROS: training-free, unbiased acceleration of global self-attention in pretrained vision transformers"
+readme = "README.md"
+authors = [{ name = "Hao Yu" }, { name = "Feng Xue" }, { name = "Hui Wei" }, { name = "Guoying Zhao" }]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "torch>=2.10",          # validated: torch 2.10.0 (CUDA 12.9 build) with its Triton 3.6.0
+    "numpy",
+]
+
+[project.urls]
+Homepage = "https://cv-ac.github.io/MEROS/"
+Paper = "https://arxiv.org/abs/2611.40234"
+Repository = "https://github.com/CV-AC/MEROS"
+
+[project.optional-dependencies]
+# Blackwell (B200 / B300) kernel: NVIDIA CuTe DSL
+blackwell = ["nvidia-cutlass-dsl==4.8.0", "cuda-bindings>=12.8"]
+# model integrations used in the examples / benchmarks
+models = ["transformers==5.19.0", "timm==1.0.25", "safetensors", "pillow"]
+# downstream task evaluation / training scripts under tasks/
+tasks = ["scipy", "scikit-image", "opencv-python", "matplotlib"]
+# Kimi-VL remote code (tokenizer, image processor)
+vlm = ["tiktoken>=0.14", "torchvision"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["meros*"]
+
+[tool.setuptools.package-data]
+"meros.kernels" = ["tuned_configs.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:This static loop has"]       # CuTe DSL compile-time notice
