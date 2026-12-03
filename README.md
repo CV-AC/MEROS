@@ -238,7 +238,7 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 ### High-Resolution Downstream Tasks
 
-Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) with less than 0.5 points of accuracy change** across segmentation, matting, depth, and VQA:
+Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 (FA2) with minimal accuracy change** across segmentation, matting, depth, and VQA:
 
 <div align="center">
 <table align="center">
@@ -252,9 +252,9 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
       <th colspan="2" align="center">MEROS <code>r = 8</code></th>
     </tr>
     <tr>
-      <th align="center">Score</th>
+      <th align="center">Metric</th>
       <th align="center">Speedup</th>
-      <th align="center">Score</th>
+      <th align="center">Metric</th>
       <th align="center">Speedup</th>
     </tr>
   </thead>
@@ -262,7 +262,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     <tr>
       <td rowspan="7" align="left"><strong>Semantic<br>Segmentation</strong></td>
       <td align="left">DINOv3-B · URUR (5120² canvas)</td>
-      <td rowspan="7" align="center">mIoU ↑</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">37.20</td>
       <td align="center"><strong>37.09</strong></td>
       <td align="center">5.53×</td>
@@ -271,6 +271,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">DINOv3-B · URUR (native 5120²)</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">22.68</td>
       <td align="center"><strong>22.66</strong></td>
       <td align="center">5.53×</td>
@@ -279,6 +280,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">DINOv3-B · DeepGlobe (2560² whole)</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">62.13</td>
       <td align="center"><strong>62.20</strong></td>
       <td align="center">4.23×</td>
@@ -287,6 +289,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">DINOv2-B · UAVid (2048 px)</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">63.67</td>
       <td align="center"><strong>63.62</strong></td>
       <td align="center">3.47×</td>
@@ -295,6 +298,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">DINOv3-B · UAVid (2048 px)</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">59.13</td>
       <td align="center"><strong>59.04</strong></td>
       <td align="center">3.79×</td>
@@ -303,6 +307,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">DeiT III-L · UAVid (2048 px)</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">55.95</td>
       <td align="center"><strong>55.95</strong></td>
       <td align="center">3.04×</td>
@@ -311,6 +316,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">MAE-L · UAVid (2048 px)</td>
+      <td align="center">mIoU ↑</td>
       <td align="center">49.11</td>
       <td align="center"><strong>49.10</strong></td>
       <td align="center">3.03×</td>
@@ -330,7 +336,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     <tr>
       <td rowspan="2" align="left"><strong>Image<br>Matting</strong></td>
       <td align="left">ViTMatte-B · PPM-100 (native ~3K)</td>
-      <td rowspan="2" align="center">SAD ↓</td>
+      <td align="center">SAD ↓</td>
       <td align="center">35.3</td>
       <td align="center"><strong>35.2</strong></td>
       <td align="center">2.23×</td>
@@ -339,6 +345,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">ViTMatte-B · AIM-500 (native)</td>
+      <td align="center">SAD ↓</td>
       <td align="center">14.4</td>
       <td align="center"><strong>14.2</strong></td>
       <td align="center">1.98×</td>
@@ -348,7 +355,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     <tr>
       <td rowspan="3" align="left"><strong>Monocular<br>Depth</strong></td>
       <td align="left">MoGe-3 ViT-G · ETH3D (native 6K)</td>
-      <td rowspan="3" align="center">AbsRel (%) ↓</td>
+      <td align="center">AbsRel (%) ↓</td>
       <td align="center">3.26</td>
       <td align="center"><strong>3.26</strong></td>
       <td align="center">2.39×</td>
@@ -357,6 +364,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">Depth Anything V2-L · ETH3D (native 6K)</td>
+      <td align="center">AbsRel (%) ↓</td>
       <td align="center">4.64</td>
       <td align="center"><strong>4.66</strong></td>
       <td align="center">2.43×</td>
@@ -365,6 +373,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">Depth Anything V2-L · Middlebury (native)</td>
+      <td align="center">AbsRel (%) ↓</td>
       <td align="center">4.07</td>
       <td align="center">4.10</td>
       <td align="center">1.94×</td>
@@ -374,7 +383,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     <tr>
       <td rowspan="2" align="left"><strong>Visual QA</strong></td>
       <td align="left">Qwen3-VL-8B (native 8K)</td>
-      <td rowspan="2" align="center">Acc. (%) ↑</td>
+      <td align="center">Acc. (%) ↑</td>
       <td align="center">67.75</td>
       <td align="center"><strong>68.91</strong></td>
       <td align="center">1.54×</td>
@@ -383,6 +392,7 @@ Without any retraining, **MEROS significantly speeds up whole-backbone inference
     </tr>
     <tr>
       <td align="left">Kimi-VL-A3B (4 MP)</td>
+      <td align="center">Acc. (%) ↑</td>
       <td align="center">55.25</td>
       <td align="center"><strong>55.93</strong></td>
       <td align="center">7.10×</td>
