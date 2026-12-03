@@ -240,7 +240,7 @@ Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× fa
 
 Without any retraining, **MEROS significantly speeds up whole-backbone inference over FlashAttention-2 while staying within ~0.3 points of exact accuracy** across segmentation, matting, depth, and VQA:
 
-| Task | Model & Dataset | Metric | Exact | MEROS `r=2` | MEROS `r=8` | Speedup (`r=8`) |
+| Task | Model & Dataset | Metric | Exact FA2 | MEROS `r=2` | MEROS `r=8` | Speedup (`r=8`) |
 |---|---|---|:-:|:-:|:-:|:-:|
 | **Semantic Segmentation** | DINOv3-B · URUR (5120² whole) | mIoU ↑ | 37.20 | **37.09** | 36.79 | **14.0×** |
 | **Semantic Segmentation** | DINOv3-B · DeepGlobe (2560² whole) | mIoU ↑ | 62.13 | **62.20** | 61.75 | **6.95×** |
