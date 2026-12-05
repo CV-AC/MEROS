@@ -131,8 +131,13 @@ To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in
 * Keep exact attention on local 16×16 tiles and global tokens while unbiased far-field sampling cuts attention error in half whenever image side length doubles.
 * Get **4.04× to 24.8×** faster attention from 1K to 8K and up to **20.2×** faster whole-backbone inference over FlashAttention-2 across 14 pretrained ViTs, backed by dense GPU kernels in CuTe DSL for Blackwell, Triton TMA for Hopper, and Triton for general CUDA GPUs. See [docs/KERNELS.md](docs/KERNELS.md).
 
+---
+
 <details>
-<summary><b>Click to expand multi-task visual comparisons:</b> MEROS offers significantly faster inference for high-resolution visual tasks.</summary>
+<summary>
+<kbd><b>Click to Expand</b></kbd> &nbsp;<b>Multi-Task High-Resolution Visual Comparisons</b> &nbsp;·&nbsp; <i>6K Depth · 4K SAM · Matting · Segmentation · DINOv3</i><br>
+<sub>MEROS offers significantly faster inference for high-resolution visual tasks: run up to <b>7.3× faster</b> at the same input resolution with near-identical quality, or unlock up to <b>9× more pixels</b> in equal or less time to recover fine detail and raise accuracy (<b>+11.3 to +27.7 B-IoU</b>, <b>+5.0 mIoU</b>).</sub>
+</summary>
 
 ### Faster Inference at the Same Resolution
 
