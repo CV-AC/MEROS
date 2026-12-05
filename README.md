@@ -137,6 +137,9 @@ To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in
 
 On NVIDIA H200, you can use MEROS in two ways on high-resolution images: run **significantly faster at the same input resolution** with near-identical output quality, or run at **higher resolution in equal or less time** to recover fine detail and raise accuracy.
 
+<details>
+<summary><b>Click to expand multi-task visual comparisons:</b> Faster inference at the same resolution (6K depth, matting), higher resolution in equal or less time (DINOv3, 4K SAM, UAVid), &amp; native-resolution gallery</summary>
+
 ### Faster Inference at the Same Resolution
 
 <p align="center">
@@ -149,8 +152,7 @@ On NVIDIA H200, you can use MEROS in two ways on high-resolution images: run **s
   <img src="assets/results_same_time.jpg" width="100%" alt="Higher resolution and accuracy in equal or less time on NVIDIA H200 across DINOv3-L Seattle dense features (9x more pixels, 27% faster), DINOv3-L fine-grained statue surface query (9x more pixels, 16% faster), SAM ViT-H 4K bicycle spokes (+11.3 B-IoU), DINOv3-B 4K UAVid segmentation (+5.0 mIoU), and SAM ViT-H UHRSD salient object segmentation (+27.7 B-IoU)">
 </p>
 
-<details>
-<summary><b>More native-resolution examples:</b> 6K 3D point maps (MoGe-3), Cityscapes 2K segmentation, PPM-100 hair &amp; Transparent-460 matting</summary>
+### More Native-Resolution Examples
 
 <p align="center">
   <img src="assets/qualitative.png" width="100%" alt="Qualitative results at native resolution across ETH3D 6K depth and 3D point maps, Cityscapes segmentation, and PPM-100 / Transparent-460 matting">
