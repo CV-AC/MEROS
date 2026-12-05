@@ -133,11 +133,10 @@ To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in
 
 ---
 
+## Multi-Task High-Resolution Visual Comparisons
+
 <details>
-<summary>
-<kbd><b>Click to Expand</b></kbd> &nbsp;<b>Multi-Task High-Resolution Visual Comparisons</b><br>
-MEROS offers significantly faster inference for high-resolution visual tasks: run up to <b>7.3× faster</b> at the same input resolution with near-identical quality, or unlock up to <b>9× more pixels</b> in equal or less time to recover fine detail and raise accuracy.
-</summary>
+<summary><kbd><b>Click to Expand</b></kbd> &nbsp;MEROS offers significantly faster inference for high-resolution visual tasks: run up to <b>7.3× faster</b> at the same input resolution with near-identical quality, or unlock up to <b>9× more pixels</b> in equal or less time to recover fine detail and raise accuracy.</summary>
 
 ### Faster Inference at the Same Resolution
 
