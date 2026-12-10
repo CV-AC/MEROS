@@ -7,10 +7,6 @@
   <img src="assets/hero_pillars_light.png" width="100%" alt="MEROS: Training-free, hardware-friendly, unbiased attention acceleration for high-resolution ViTs (Drop-In & Training-Free, Universal Across ViTs, Hardware-Friendly, Scales with Resolution)">
 </picture>
 
-Hao Yu<sup>1,2,3</sup> &nbsp;·&nbsp; Feng Xue<sup>2</sup> &nbsp;·&nbsp; Hui Wei<sup>1,3</sup> &nbsp;·&nbsp; Guoying Zhao<sup>1,3</sup>
-
-<sup>1</sup>ELLIS Institute Finland &nbsp;·&nbsp; <sup>2</sup>MHUG, University of Trento &nbsp;·&nbsp; <sup>3</sup>CMVS, University of Oulu
-
 [Paper (arXiv)](https://arxiv.org/abs/2611.40234) &nbsp;·&nbsp; [Project Page](https://cv-ac.github.io/MEROS/) &nbsp;·&nbsp; [Installation](docs/INSTALL.md) &nbsp;·&nbsp; [Tutorial](docs/TUTORIAL.md) &nbsp;·&nbsp; [Dense Kernels](docs/KERNELS.md) &nbsp;·&nbsp; [Tasks](tasks/README.md) &nbsp;·&nbsp; [Benchmarks](docs/BENCHMARK.md) &nbsp;·&nbsp; [VLM Adapters](docs/integrations/vlm.md)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40234-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.40234)
@@ -21,6 +17,20 @@ Hao Yu<sup>1,2,3</sup> &nbsp;·&nbsp; Feng Xue<sup>2</sup> &nbsp;·&nbsp; Hui We
 ![GPU](https://img.shields.io/badge/GPU-Blackwell%20%7C%20Hopper%20%7C%20CUDA-76b900?style=flat-square)
 
 </div>
+
+---
+
+## Method Overview
+
+<p align="center">
+  <a href="https://cv-ac.github.io/MEROS/assets/videos/meros_intro_4k60.mp4" title="Play MEROS 4K60 Method Overview Video (Fullscreen)">
+    <img src="assets/meros_intro_poster_play.jpg" width="100%" alt="MEROS 4K60 Method Overview Video: click to play in fullscreen">
+  </a>
+</p>
+
+<p align="center">
+  <em>Click above to play the full <strong>4K 60 fps</strong> method overview directly in your browser (supports fullscreen), or watch it on the <a href="https://cv-ac.github.io/MEROS/#intro-video">Project Page</a>.</em>
+</p>
 
 ---
 
