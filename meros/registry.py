@@ -2,17 +2,18 @@
 
 ``meros.apply_meros(model, r)`` looks up the adapter for the model and applies it:
 
-==============  ==========================================================================================
-adapter         models
-==============  ==========================================================================================
-``vlm``         vision towers of Qwen3-VL, GLM-4.6V, Kimi-VL (``meros.integrations.vlm``)
-``sam``         Segment Anything image encoder: official ``segment_anything`` and transformers ``SamModel``
-``vitdet``      ViTMatte / ViTDet backbones in transformers (``meros.integrations.vitdet``)
-``dinov2``      ViTs of the official DINOv2 code: DINOv2 (torch.hub), Depth Anything V2, MoGe-1/2/3 (``meros.integrations.dinov2``)
-``dinov3``      official DINOv3 (``facebookresearch/dinov3``): fused RoPE + MEROS kernel
-``vit``         any other ViT whose attention layers call ``scaled_dot_product_attention``: Hugging Face
-                (DINOv2, DINOv3, MAE, ViT, SigLIP / SigLIP 2, CLIP, Depth Anything, ...) and timm (DeiT III, EVA-02, ...)
-==============  ==========================================================================================
+=================  ==========================================================================================
+adapter            models
+=================  ==========================================================================================
+``vlm``            vision towers of Qwen3-VL, GLM-4.6V, Kimi-VL (``meros.integrations.vlm``)
+``sam``            Segment Anything image encoder: official ``segment_anything`` and transformers ``SamModel``
+``vitdet``         ViTMatte / ViTDet backbones in transformers (``meros.integrations.vitdet``)
+``depth_pro_2``    Depth Pro 2 (``apple-aiml-research/ml-depth-pro-2``), cross-frame blocks included (``meros.integrations.depth_pro_2``)
+``dinov2``         ViTs of the official DINOv2 code: DINOv2 (torch.hub), Depth Anything V2, MoGe-1/2/3 (``meros.integrations.dinov2``)
+``dinov3``         official DINOv3 (``facebookresearch/dinov3``): fused RoPE + MEROS kernel
+``vit``            any other ViT whose attention layers call ``scaled_dot_product_attention``: Hugging Face
+                   (DINOv2, DINOv3, MAE, ViT, SigLIP / SigLIP 2, CLIP, Depth Anything, ...) and timm (DeiT III, EVA-02, ...)
+=================  ==========================================================================================
 
 New architectures are added with :func:`register_adapter`; see docs/TUTORIAL.md, "Adding a model".
 """
@@ -135,6 +136,16 @@ def _apply_vit(model, r, seed, **kwargs):
     return apply_meros_vit(model, r=r, seed=seed, **kwargs)
 
 
+def _is_depth_pro_2(model) -> bool:
+    from .integrations.depth_pro_2 import find_encoder
+    return find_encoder(model) is not None
+
+
+def _apply_depth_pro_2(model, r, seed, **kwargs):
+    from .integrations.depth_pro_2 import apply_meros_depth_pro_2
+    return apply_meros_depth_pro_2(model, r=r, seed=seed, **kwargs)
+
+
 def _is_dinov2_family(model) -> bool:
     from .integrations.dinov2 import dinov2_backbones
     return bool(dinov2_backbones(model))
@@ -159,6 +170,8 @@ register_adapter("vlm", _is_vlm, _apply_vlm, priority=30, description="Qwen3-VL,
 register_adapter("sam", _is_sam, _apply_sam, priority=30,
                  description="Segment Anything image encoder (segment_anything, transformers SamModel)")
 register_adapter("vitdet", _is_vitdet, _apply_vitdet, priority=30, description="ViTMatte / ViTDet backbones (transformers)")
+register_adapter("depth_pro_2", _is_depth_pro_2, _apply_depth_pro_2, priority=30,
+                 description="Depth Pro 2 (images and video streaming, cross-frame blocks included)")
 register_adapter("dinov2", _is_dinov2_family, _apply_dinov2, priority=25,
                  description="official DINOv2 code: DINOv2 hub models, Depth Anything V2, MoGe-1/2/3")
 register_adapter("dinov3", _is_official_dinov3, _apply_vit, priority=20, description="official DINOv3 (fused RoPE path)")

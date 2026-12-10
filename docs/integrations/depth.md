@@ -74,7 +74,8 @@ for strip-wise evaluation of large replicate-padded 3×3 convolutions to avoid P
 ## Kernels & Runnable Scripts
 
 Both models have head dimension 64 and run on the fast dense paths (`tma_multislot` / `tma_r8` on Hopper and Blackwell;
-CuTe DSL `sm100_*` on Blackwell for 12/16-head ViT-B/L encoders).
+CuTe DSL `sm100_*` on Blackwell for 12/16-head ViT-B/L encoders). For Depth Pro 2 video depth, see
+[`depth_pro_2/`](../../depth_pro_2/README.md).
 
 See [`tasks/depth/README.md`](../../tasks/depth/README.md) for single-image inference, Middlebury 2014 / ETH3D
 evaluation, and 3D point-map back-projection.

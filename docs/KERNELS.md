@@ -8,12 +8,25 @@ far-field samples (`meros/indices.py`), differing only in hardware tiling and da
 
 | Path | Hardware | Implementation | Supported dtypes & head dims | Notes |
 |---|---|---|---|---|
-| `sm100_128` | NVIDIA Blackwell (`sm_100` / `sm_103`, B200 / B300) | CuTe DSL (`meros/kernels/sm100/`) | BF16, `d = 64`, 12 or 16 heads | KV tile 128; highest throughput at 2K–8K |
-| `sm100_64` | NVIDIA Blackwell (`sm_100` / `sm_103`, B200 / B300) | CuTe DSL (`meros/kernels/sm100/`) | BF16, `d = 64`, 12 or 16 heads | KV tile 64; strong at 1K and small grids |
+| `sm100_128` | NVIDIA Blackwell (`sm_100` / `sm_103`, B200 / B300) | CuTe DSL (`meros/kernels/sm100/`) | BF16, `d = 64`, 6, 12, 16 or 20 heads | KV tile 128; highest throughput at 2K–8K |
+| `sm100_64` | NVIDIA Blackwell (`sm_100` / `sm_103`, B200 / B300) | CuTe DSL (`meros/kernels/sm100/`) | BF16, `d = 64`, 6, 12, 16 or 20 heads | KV tile 64; strong at 1K and small grids |
 | `tma_multislot` | NVIDIA Hopper & Blackwell (`sm_90+`, H100 / H200 / B200 / B300) | Triton + 5-D TMA (`meros/kernels/tma_multislot.py`) | BF16 / FP16, `d ∈ {64, 128}` | Supports `r ∈ {2, 4, 8}`, any head count |
 | `tma_r8` | NVIDIA Hopper & Blackwell (`sm_90+`) | Triton + 5-D TMA (`meros/kernels/tma_r8.py`) | BF16 / FP16, `d ∈ {64, 128}` | Specialized two-slot `r = 8` kernel |
 | `generic` | Any CUDA GPU (`sm_80+`) | Triton (`meros/kernels/generic.py`) | BF16 / FP16 / FP32, any `d`, any softmax scale | Also supports decomposed relative-position bias (ViTMatte, SAM) and non-power-of-two head dims (e.g. 72, 80) |
 | `reference` | CPU / CUDA | PyTorch SDPA (`meros/reference.py`) | Any dtype & head dim | Differentiable; automatically selected under autograd |
+
+**Cross-frame attention (Depth Pro 2 video streaming).** `meros.kernels.cross_frame.CrossFrameMeros` runs MEROS over a
+key-value cache of several frames: the query's 16×16 window in every cached frame and the prefix are exact, the rest of
+every cached frame is read through that frame's far sample. Paths, picked automatically in this order:
+
+| Path | Hardware | Implementation |
+|---|---|---|
+| `sm100` | NVIDIA Blackwell (`sm_100` / `sm_103`) | The `sm100` CuTe DSL kernel once per cached frame, merged with the per-frame log-sum-exp (`meros/kernels/sm100/cross_frame.py`); BF16, `d = 64` |
+| `tma` | NVIDIA Hopper & Blackwell (`sm_90+`) | Triton + TMA (`meros/kernels/cross_frame.py`); BF16 / FP16, `d ∈ {64, 128}` |
+| `generic` | Any CUDA GPU (`sm_80+`) | Triton (`meros/kernels/cross_frame.py`) |
+| `reference` | CPU / CUDA | Dense FP64 definition (small shapes) |
+
+See [`depth_pro_2/`](../depth_pro_2/README.md) for the model integration.
 
 > **Global tokens & RoPE.** On fast paths (`sm100_*`, `tma_*`), global queries (CLS / registers) execute exact
 > attention on a concurrent CUDA side stream (`meros/kernels/special.py`). For official DINOv3 models, rotary

@@ -18,6 +18,9 @@ import torch
 from .pack import allocate, pack, scatter
 
 _COMPILED: dict = {}
+# Head counts checked against the FP64 definition on B300 (tests/test_kernels.py). The kernel and its pack / scatter
+# take the head count as a run-time dimension: 12 / 16 are ViT-B / L, 6 / 20 the DINOv3 encoders of Depth Pro 2-S / H+.
+HEADS = (6, 12, 16, 20)
 
 
 def supported(q: torch.Tensor, r: int, tile_k: int, special: int) -> str | None:
@@ -30,8 +33,8 @@ def supported(q: torch.Tensor, r: int, tile_k: int, special: int) -> str | None:
         return "needs bf16"
     if q.shape[-1] != 64:
         return "needs head_dim 64"
-    if q.shape[1] not in (12, 16):
-        return "validated for 12 or 16 heads"
+    if q.shape[1] not in HEADS:
+        return "validated for 6, 12, 16 or 20 heads"
     if r not in (2, 4, 8):
         return "r must be 2, 4 or 8"
     if special > tile_k:

@@ -14,6 +14,8 @@ CASES = [  # (B, H, D, special, grid, r)
     (1, 16, 64, 0, (64, 64), 8),     # no special token (SigLIP-style)
     (1, 12, 64, 1, (80, 80), 8),     # N / r not a multiple of the Blackwell KV tile -> padded far region
     (1, 8, 128, 1, (32, 32), 4),
+    (1, 6, 64, 5, (64, 64), 8),      # Depth Pro 2-S encoder
+    (1, 20, 64, 5, (64, 64), 8),     # Depth Pro 2-H+ encoder
 ]
 
 

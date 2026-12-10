@@ -7,7 +7,7 @@
   <img src="assets/hero_pillars_light.png" width="100%" alt="MEROS: Training-free, hardware-friendly, unbiased attention acceleration for high-resolution ViTs (Drop-In & Training-Free, Universal Across ViTs, Hardware-Friendly, Scales with Resolution)">
 </picture>
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.40234) &nbsp;·&nbsp; [Project Page](https://cv-ac.github.io/MEROS/) &nbsp;·&nbsp; [Installation](docs/INSTALL.md) &nbsp;·&nbsp; [Tutorial](docs/TUTORIAL.md) &nbsp;·&nbsp; [Dense Kernels](docs/KERNELS.md) &nbsp;·&nbsp; [Tasks](tasks/README.md) &nbsp;·&nbsp; [Benchmarks](docs/BENCHMARK.md) &nbsp;·&nbsp; [VLM Adapters](docs/integrations/vlm.md)
+[Paper (arXiv)](https://arxiv.org/abs/2611.40234) &nbsp;·&nbsp; [Project Page](https://cv-ac.github.io/MEROS/) &nbsp;·&nbsp; [Installation](docs/INSTALL.md) &nbsp;·&nbsp; [Tutorial](docs/TUTORIAL.md) &nbsp;·&nbsp; [Dense Kernels](docs/KERNELS.md) &nbsp;·&nbsp; [Tasks](tasks/README.md) &nbsp;·&nbsp; [Benchmarks](docs/BENCHMARK.md) &nbsp;·&nbsp; [VLM Adapters](docs/integrations/vlm.md) &nbsp;·&nbsp; [Depth Pro 2](depth_pro_2/README.md)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40234-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.40234)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb?style=flat-square)](https://cv-ac.github.io/MEROS/)
@@ -94,6 +94,13 @@ On DINOv3-B running on NVIDIA B300, **MEROS speeds up global self-attention by 4
 ## Native 4K Video Depth Estimation
 
 On native **4K video** on one NVIDIA H200, **MEROS runs Depth Pro 2 H+ at 1.13 FPS, compared with 0.20 FPS for FlashAttention-2**, achieving a **5.7× speedup** with similar AbsRel relative to exact depth. Both panels play on the **same video timeline** with no fast-forward.
+
+**MEROS for video depth.** Depth Pro 2 is a video model: besides global attention within each frame, its cross-frame blocks attend to the tokens of the previous frames held in a key-value cache. MEROS accelerates both. Within a frame it is the standard MEROS operator; across frames, each query keeps its own 16×16 window exact in every cached frame and reads the rest of each frame through that frame's fixed sample, under one softmax. `meros.apply_meros(model, r=8)` does this for the official Depth Pro 2 (S, B, L, H+) with no retraining, on Blackwell, Hopper and other CUDA GPUs. [`depth_pro_2/`](depth_pro_2/README.md) has the side-by-side demo, a depth-video script and the speed benchmark:
+
+```bash
+pip install -e ".[depth-pro-2]"                  # add ",blackwell" on B200 / B300
+python depth_pro_2/demo.py --video your_4k_clip.mp4 --output demo.mp4
+```
 
 <p align="center">
   <img src="assets/demo_depth_4k_street.gif" width="100%" alt="Native 4K City Street Traffic Video Depth on a synchronized timeline: MEROS r=8 (1.13 FPS, 0.88 s/frame) runs at 5.7x higher frame rate than Exact FlashAttention-2 (0.20 FPS, 5.03 s/frame) on NVIDIA H200">
@@ -405,6 +412,9 @@ handle = meros.apply_meros(moge, r=8)
 x = fit_to_grid(image_01).cuda()
 out = moge.infer(x, num_tokens=moge_num_tokens(x), use_fp16=False, refine_steps=3)
 
+# Video depth with Depth Pro 2: every encoder block, cross-frame streaming blocks included (depth_pro_2/)
+handle = meros.apply_meros(depth_pro_2_model, r=8)
+
 # Alpha matting, Segment Anything, and the 4 adapted VLM vision towers
 handle = meros.apply_meros(vitmatte, r=8)   # ViTMatte-B global blocks + rel-pos bias
 handle = meros.apply_meros(sam, r=8)        # SAM ViT-H/L/B (2K / 4K via set_resolution)
@@ -421,7 +431,7 @@ By default, `path="auto"` picks and caches the fastest dense kernel for your GPU
 
 | GPU Family | Dense Kernel Paths | Implementation | Fast-Path Requirements |
 |---|---|---|---|
-| **NVIDIA Blackwell** (`B300`, `B200`) | `sm100_128`, `sm100_64`, `tma_multislot`, `tma_r8` | CuTe DSL (`meros/kernels/sm100/`) & Triton 5-D TMA | `sm100_*`: BF16, `d = 64`, 12 or 16 heads |
+| **NVIDIA Blackwell** (`B300`, `B200`) | `sm100_128`, `sm100_64`, `tma_multislot`, `tma_r8` | CuTe DSL (`meros/kernels/sm100/`) & Triton 5-D TMA | `sm100_*`: BF16, `d = 64`, 6, 12, 16 or 20 heads |
 | **NVIDIA Hopper** (`H200`, `H100`) | `tma_multislot`, `tma_r8` | Triton + 5-D TMA (`meros/kernels/tma_*.py`) | BF16 / FP16, `d ∈ {64, 128}`, any head count |
 | **Other CUDA GPUs** (`sm_80+`) | `generic` | Portable Triton (`meros/kernels/generic.py`) | Any dtype, any head dim (`64, 72, 80, 128, ...`), rel-pos bias |
 | **CPU / Autograd** | `reference` | Differentiable PyTorch SDPA (`meros/reference.py`) | Any dtype & head dim (automatic under autograd) |
@@ -437,6 +447,7 @@ By default, `path="auto"` picks and caches the fastest dense kernel for your GPU
 | **DINOv3** | Official `facebookresearch/dinov3` (ViT-B/L), HF `DINOv3ViTModel` | `dinov3` (fused Triton RoPE) / `vit` (HF) | [Tutorial](docs/TUTORIAL.md) |
 | **DINOv2** | Official `facebookresearch/dinov2`, HF `Dinov2Model` / `Dinov2WithRegistersModel` | `dinov2` / `vit` | [Tutorial](docs/TUTORIAL.md) |
 | **Pretrained ViTs** | HF `ViTMAEModel`, `ViTModel`, `CLIPVisionModel`, `SiglipVisionModel`; `timm` `DeiT III`, `EVA-02` | `vit` (SDPA intercept) | [Tutorial](docs/TUTORIAL.md) |
+| **Video Depth** | Official `Depth Pro 2` S / B / L / H+ (`apple-aiml-research/ml-depth-pro-2`) | `depth_pro_2` (all encoder blocks, cross-frame streaming blocks included) | [Depth Pro 2 Guide](depth_pro_2/README.md) |
 | **Monocular Depth** | Official `Depth Anything V2` (and HF), `MoGe-1 / 2 / 3` (`microsoft/MoGe`) | `dinov2` (encoder blocks; heads unchanged) | [Depth Guide](docs/integrations/depth.md) |
 | **Image Matting** | HF `VitMatteForImageMatting` (`ViTMatte-S/B`), `VitDetBackbone` | `vitdet` (global blocks + rel-pos bias) | [ViTMatte & SAM](docs/integrations/vitmatte_sam.md) |
 | **Segment Anything** | Official `segment_anything` and HF `SamModel` (`ViT-B / L / H`) | `sam` (global blocks + rel-pos bias) | [ViTMatte & SAM](docs/integrations/vitmatte_sam.md) |
@@ -467,8 +478,9 @@ MEROS/
 │   ├── indices.py           deterministic center-reflected stratified far-field samples
 │   ├── reference.py         differentiable PyTorch reference & FP64 oracle
 │   ├── graph.py             whole-forward CUDA graph capture & replay
-│   ├── kernels/             Blackwell CuTe DSL (sm100/), Hopper Triton TMA, generic Triton, special tokens, fused RoPE
-│   └── integrations/        dinov2 (DAv2 / MoGe), vitdet (ViTMatte), sam, vlm (Qwen3-VL / GLM-4.6V / Kimi-VL)
+│   ├── kernels/             Blackwell CuTe DSL (sm100/), Hopper Triton TMA, generic Triton, cross-frame, special tokens, fused RoPE
+│   └── integrations/        depth_pro_2, dinov2 (DAv2 / MoGe), vitdet (ViTMatte), sam, vlm (Qwen3-VL / GLM-4.6V / Kimi-VL)
+├── depth_pro_2/             Depth Pro 2 video depth: side-by-side demo, depth videos, speed benchmark
 ├── tasks/                   segmentation, depth, matting, dis, sam, features
 ├── benchmarks/              whole-backbone throughput benchmarking (bench_backbone.py)
 ├── examples/                minimal runnable demos (operator, backbone features, native depth)

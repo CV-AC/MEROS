@@ -292,7 +292,7 @@ Adapters are tried in decreasing priority (built-in model-specific adapters 20â€
 |---|---|
 | `patch grid ... must be a multiple of 16` | pad the image to a multiple of `16 * patch` px (section 4) |
 | `run the model once eagerly with this input shape before CUDA-graph capture` | warm up each new shape eagerly (`CUDAGraphRunner` does it) |
-| only `generic` for your model on a Hopper / Blackwell GPU | dtype not bf16 / fp16, or head dim not 64 / 128 (Blackwell kernel: bf16, head dim 64, 12 or 16 heads); check `meros.candidate_paths(q, r, S)` |
+| only `generic` for your model on a Hopper / Blackwell GPU | dtype not bf16 / fp16, or head dim not 64 / 128 (Blackwell kernel: bf16, head dim 64, 6, 12, 16 or 20 heads); check `meros.candidate_paths(q, r, S)` |
 | `sm100_*` missing in `python -m meros` on Blackwell | install the Blackwell extra: `pip install -e ".[blackwell]"` |
 | `Cannot find ptxas-blackwell` | see INSTALL.md, Blackwell notes |
 | much slower than exact attention | autograd is on: run under `torch.no_grad()` / `torch.inference_mode()` or call `model.requires_grad_(False)`; with gradients MEROS uses the differentiable PyTorch reference |
