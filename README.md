@@ -126,15 +126,6 @@ To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in
 
 ---
 
-## What MEROS Does
-
-* Call `meros.apply_meros(model, r=8)` to speed up any pretrained ViT in place, with no retraining, no weight changes, and no dropped tokens.
-* Run native 2K to 8K images and 4K video directly on one GPU instead of tiling, downsampling, or hitting CUDA OOM.
-* Keep exact attention on local 16×16 tiles and global tokens while unbiased far-field sampling cuts attention error in half whenever image side length doubles.
-* Get **4.04× to 24.8×** faster attention from 1K to 8K and up to **20.2×** faster whole-backbone inference over FlashAttention-2 across 14 pretrained ViTs, backed by dense GPU kernels in CuTe DSL for Blackwell, Triton TMA for Hopper, and Triton for general CUDA GPUs. See [docs/KERNELS.md](docs/KERNELS.md).
-
----
-
 ## Multi-Task High-Resolution Visual Comparisons
 
 <details>
