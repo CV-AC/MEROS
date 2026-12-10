@@ -22,15 +22,7 @@
 
 ## Method Overview
 
-<p align="center">
-  <a href="https://cv-ac.github.io/MEROS/assets/videos/meros_intro_4k60.mp4" title="Play MEROS 4K60 Method Overview Video (Fullscreen)">
-    <img src="assets/meros_intro_poster_play.jpg" width="100%" alt="MEROS 4K60 Method Overview Video: click to play in fullscreen">
-  </a>
-</p>
-
-<p align="center">
-  <em>Click above to play the full <strong>4K 60 fps</strong> method overview directly in your browser (supports fullscreen), or watch it on the <a href="https://cv-ac.github.io/MEROS/#intro-video">Project Page</a>.</em>
-</p>
+https://github.com/user-attachments/assets/30522798-2b42-4832-86bd-0440215839cc
 
 ---
 
