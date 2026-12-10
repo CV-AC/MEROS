@@ -170,20 +170,6 @@ To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in
 
 ---
 
-## Method
-
-<p align="center">
-  <img src="assets/method.png" width="100%" alt="MEROS method overview">
-</p>
-
-In high-resolution ViTs, attention peaks near each query patch, but **72%–90% of the softmax mass spreads thinly across distant tokens**. Dropping distant tokens throws away that mass; averaging distant keys into centroids underestimates the softmax normalizer by Jensen's inequality. MEROS instead splits keys for each patch query $i$ into three sets: its $16\times16$ **local tile** $\mathcal{L}_i$, the **global tokens** $\mathcal{G}$ such as CLS and registers, and the **far field** $\mathcal{F}_i$. It computes $\mathcal{L}_i$ and $\mathcal{G}$ exactly and estimates $\mathcal{F}_i$ with a fixed stratified sample $J$ drawn once per `(seed, layer, head)`. Every $4\times4$ far cell keeps $8/r$ center-reflected antithetic key pairs, weighted by $r$ through a $+\log r$ logit offset inside one standard softmax:
-
-$$\hat{o}_i = \frac{A_{\mathcal{L}_i} + A_{\mathcal{G}} + r \sum_{j \in J \cap \mathcal{F}_i} e^{s_{ij}} v_j}{Z_{\mathcal{L}_i} + Z_{\mathcal{G}} + r \sum_{j \in J \cap \mathcal{F}_i} e^{s_{ij}}}, \qquad s_{ij} = \frac{q_i^\top k_j}{\sqrt{d}}$$
-
-Each far-field key is kept with probability $1/r$ and weighted by $r$, so both numerator and denominator of the far-field sum are **unbiased in expectation**, and center-reflected pairs cancel linear spatial trends inside each $4\times4$ cell. Because cell errors average out across diffuse distant keys, the output error scales as $\sqrt{r / n_{\mathrm{eff}}}$ and **halves whenever image side length doubles**. Global-token queries still attend to every key exactly. Since $J$ does not depend on the input, all 256 queries in a $16\times16$ tile share one compact key/value layout: at 2048 px with $r=8$, that shrinks **16,389 keys down to 2,277**, a 7.2× reduction. The whole tile then runs as **one dense attention kernel** with no per-query search, clustering, or irregular masking, while keeping RoPE and relative position biases unchanged.
-
----
-
 ## Whole-Backbone & Downstream Task Performance
 
 <p align="center">
