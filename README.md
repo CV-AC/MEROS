@@ -93,7 +93,7 @@ On DINOv3-B running on NVIDIA B300, **MEROS speeds up global self-attention by 4
 
 ## Speed Up Depth Pro 2 for High-Resolution Video Depth Estimation
 
-On native **4K video** (4096×2304) on one NVIDIA H200, **MEROS runs Depth Pro 2-H+ at 706 ms per frame, compared with 4,601 ms for FlashAttention-2**, a **6.5× speedup** with visually lossless depth.
+With native 4K video (4096×2304) on one NVIDIA H200, **MEROS runs Depth Pro 2-H+ at 706 ms per frame, compared with 4,601 ms for FlashAttention-2**, a **6.5× speedup** with visually lossless depth.
 
 https://github.com/user-attachments/assets/74563b03-ec59-4a3b-88ff-baad5df4f63e
 
