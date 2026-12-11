@@ -122,7 +122,7 @@ def probe(path: str) -> dict:
 
 def read_video(path: str, size, start: float = 0.0, duration: float | None = None, max_frames: int | None = None):
     """Yield the frames of a video as uint8 [H, W, 3] arrays at ``size = (H, W)``: centre-cropped to that aspect ratio,
-    then Lanczos-resized by ffmpeg (how the frames of the paper's videos were made, e.g. 3840x2160 -> 4096x2304)."""
+    then Lanczos-resized by ffmpeg (as for our comparison videos, e.g. 3840x2160 -> 4096x2304)."""
     h, w = size
     vf = f"crop='min(iw,ih*{w}/{h})':'min(ih,iw*{h}/{w})',scale={w}:{h}:flags=lanczos+accurate_rnd+full_chroma_int"
     cmd = ["ffmpeg", "-v", "error", "-nostdin"] + (["-ss", f"{start:.3f}"] if start else []) + ["-i", str(path)]

@@ -1,11 +1,12 @@
-# MEROS for Depth Pro 2: Faster 4K Video Depth
+# MEROS for Depth Pro 2: Faster High-Resolution Video Depth
 
 [Depth Pro 2](https://github.com/apple-aiml-research/ml-depth-pro-2) predicts sharp, temporally consistent metric depth
-for every frame of a video. At 4K its DINOv3 encoder attends over 36,869 tokens per frame, and its cross-frame blocks
-over the cached tokens of the last 16 frames, so attention takes most of the time. This folder runs Depth Pro 2 with
-MEROS in every encoder block, cross-frame blocks included, with the same weights and no retraining, on NVIDIA
-Blackwell (B200, B300), Hopper (H100, H200) and other CUDA GPUs (A100, ...). [`benchmark.py`](benchmark.py) measures the
-speed-up over FlashAttention-2 on your GPU, and [`demo.py`](demo.py) shows both side by side on your video.
+for every frame of a video. At high resolution its DINOv3 encoder attends over tens of thousands of tokens per frame,
+and its cross-frame blocks over the cached tokens of the last 16 frames, so attention takes most of the time. This
+folder runs Depth Pro 2 with MEROS in every encoder block, cross-frame blocks included, with the same weights and no
+retraining, on NVIDIA Blackwell (B200, B300), Hopper (H100, H200) and other CUDA GPUs (A100, ...).
+[`benchmark.py`](benchmark.py) measures the speed-up over FlashAttention-2 on your GPU, and [`demo.py`](demo.py) shows
+both side by side on your video.
 
 ## Install
 
@@ -29,7 +30,7 @@ nodes without a C compiler, are in [docs/INSTALL.md](../docs/INSTALL.md). Check 
 **Side-by-side demo.** FlashAttention-2 on top, MEROS below, each row the input and its depth:
 
 ```bash
-python depth_pro_2/demo.py --video your_4k_clip.mp4 --output demo.mp4             # H+, 4096x2304, first 8 s
+python depth_pro_2/demo.py --video your_clip.mp4 --output demo.mp4             # H+, 4096x2304, first 8 s
 ```
 
 Both methods process every frame of the clip. The video replays the clip slowed down just enough that MEROS keeps up
@@ -40,8 +41,8 @@ video (`demo.json`).
 **Depth video.** One method, a colour depth video and the time of every frame:
 
 ```bash
-python depth_pro_2/run_video.py --video your_4k_clip.mp4 --output out/            # MEROS
-python depth_pro_2/run_video.py --video your_4k_clip.mp4 --output out/ --method fa2
+python depth_pro_2/run_video.py --video your_clip.mp4 --output out/            # MEROS
+python depth_pro_2/run_video.py --video your_clip.mp4 --output out/ --method fa2
 ```
 
 **Speed.** Steady-state time per frame of both methods and the speed-up:
@@ -102,9 +103,9 @@ Frames must be multiples of 256 px in both directions (16 windows of 16 patches)
 
 `handle.last_paths()` lists the kernels a run used, for example `['cross_frame_sm100', 'sm100_128']` on B300.
 
-## Settings of Our 4K Comparison Videos
+## Settings of Our Comparison Videos
 
-Our 4K streaming comparison videos of Depth Pro 2 use exactly the defaults of these scripts: Depth Pro 2-H+, 4096×2304
+Our streaming comparison videos of Depth Pro 2 use exactly the defaults of these scripts: Depth Pro 2-H+, 4096×2304
 frames (Lanczos from 3840×2160), unbuffered streaming with `window=16`, MEROS `r=8` (seed 17) in all 32 blocks,
 cross-frame blocks included, BF16, eager execution, no temporal smoothing. FlashAttention-2 is the official model with
 PyTorch's `scaled_dot_product_attention` restricted to its FlashAttention-2 backend. Every frame goes through both

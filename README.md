@@ -7,7 +7,7 @@
   <img src="assets/hero_pillars_light.png" width="100%" alt="MEROS: Training-free, hardware-friendly, unbiased attention acceleration for high-resolution ViTs (Drop-In & Training-Free, Universal Across ViTs, Hardware-Friendly, Scales with Resolution)">
 </picture>
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.40234) &nbsp;·&nbsp; [Project Page](https://cv-ac.github.io/MEROS/) &nbsp;·&nbsp; [Installation](docs/INSTALL.md) &nbsp;·&nbsp; [Tutorial](docs/TUTORIAL.md) &nbsp;·&nbsp; [Dense Kernels](docs/KERNELS.md) &nbsp;·&nbsp; [Tasks](tasks/README.md) &nbsp;·&nbsp; [Benchmarks](docs/BENCHMARK.md) &nbsp;·&nbsp; [VLM Adapters](docs/integrations/vlm.md) &nbsp;·&nbsp; [Depth Pro 2](depth_pro_2/README.md)
+[Paper](https://arxiv.org/abs/2611.40234) &nbsp;·&nbsp; [Installation](docs/INSTALL.md) &nbsp;·&nbsp; [Tutorial](docs/TUTORIAL.md) &nbsp;·&nbsp; [Tasks](tasks/README.md) &nbsp;·&nbsp; [Benchmarks](docs/BENCHMARK.md) &nbsp;·&nbsp; [VLM Adapters](docs/integrations/vlm.md) &nbsp;·&nbsp; [Depth Pro 2](depth_pro_2/README.md)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.40234-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.40234)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb?style=flat-square)](https://cv-ac.github.io/MEROS/)
@@ -93,31 +93,23 @@ On DINOv3-B running on NVIDIA B300, **MEROS speeds up global self-attention by 4
 
 ## Native 4K Video Depth Estimation
 
-On native **4K video** on one NVIDIA H200, **MEROS runs Depth Pro 2 H+ at 1.13 FPS, compared with 0.20 FPS for FlashAttention-2**, achieving a **5.7× speedup** with similar AbsRel relative to exact depth. Both panels play on the **same video timeline** with no fast-forward.
+On native **4K video** (4096×2304) on one NVIDIA H200, **MEROS runs Depth Pro 2-H+ at 706 ms per frame, compared with 4,601 ms for FlashAttention-2**, a **6.5× speedup**.
 
-**MEROS for video depth.** Depth Pro 2 is a video model: besides global attention within each frame, its cross-frame blocks attend to the tokens of the previous frames held in a key-value cache. MEROS accelerates both. Within a frame it is the standard MEROS operator; across frames, each query keeps its own 16×16 window exact in every cached frame and reads the rest of each frame through that frame's fixed sample, under one softmax. `meros.apply_meros(model, r=8)` does this for the official Depth Pro 2 (S, B, L, H+) with no retraining, on Blackwell, Hopper and other CUDA GPUs. [`depth_pro_2/`](depth_pro_2/README.md) has the side-by-side demo, a depth-video script and the speed benchmark:
+https://github.com/user-attachments/assets/956b3556-af05-419e-8a9c-15b664456a3e
+
+**MEROS for video depth.** Depth Pro 2 also attends across frames, through a key-value cache of the previous frames. MEROS accelerates every encoder block, the cross-frame blocks included, with no retraining, on Blackwell, Hopper and other CUDA GPUs. See [`depth_pro_2/`](depth_pro_2/README.md):
 
 ```bash
-pip install -e ".[depth-pro-2]"                  # add ",blackwell" on B200 / B300
-python depth_pro_2/demo.py --video your_4k_clip.mp4 --output demo.mp4
+pip install -e ".[depth-pro-2]"
+python depth_pro_2/demo.py --video your_clip.mp4 --output demo.mp4
 ```
 
-<p align="center">
-  <img src="assets/demo_depth_4k_street.gif" width="100%" alt="Native 4K City Street Traffic Video Depth on a synchronized timeline: MEROS r=8 (1.13 FPS, 0.88 s/frame) runs at 5.7x higher frame rate than Exact FlashAttention-2 (0.20 FPS, 5.03 s/frame) on NVIDIA H200">
-</p>
-
 <details>
-<summary><b>More 4K / 8K video depth comparisons:</b> 4K Motocross Jump (MEROS vs. FlashAttention-2) &amp; 8K Foliage / 4K Motocross zoom crops vs. PISA &amp; NATTEN</summary>
+<summary><b>More 4K video depth comparisons on NVIDIA B300:</b> subway hall (554 ms vs. 4,074 ms per frame, 7.3×) &amp; ballet (555 ms vs. 4,075 ms per frame, 7.3×)</summary>
 
-<p align="center">
-  <img src="assets/demo_depth_4k_motocross.gif" width="100%" alt="Native 4K Motocross Video Depth on a synchronized timeline: MEROS r=8 (1.15 FPS, 0.87 s/frame) runs at 5.7x higher frame rate than Exact FlashAttention-2 (0.20 FPS, 4.98 s/frame) on NVIDIA H200">
-</p>
+https://github.com/user-attachments/assets/e071d759-1f3d-4020-840e-ad1f8918bef2
 
-<p align="center">
-  <img src="assets/demo_depth_8k_detail.jpg" width="100%" alt="8K Botanical Foliage and 4K Motocross zoom-in depth comparison across Exact, MEROS r=8, PISA 0.1, and NATTEN k48">
-</p>
-
-> In the 8K foliage and 4K motocross zoom crops, **MEROS `r=8` matches exact depth at 3.7× to 5.7× speedup**. **PISA `0.1`** flattens overlapping leaves and drops the distant forest, while **NATTEN `k48`** loses global depth scale at 64%–85% AbsRel.
+https://github.com/user-attachments/assets/0157379d-7e1d-4e08-85c8-f78d10af62ab
 
 </details>
 
