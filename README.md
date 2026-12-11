@@ -116,7 +116,7 @@ On native **4K video** on one NVIDIA H200, **MEROS runs Depth Pro 2 H+ at 1.13 F
 
 ---
 
-## 8K Wall-Clock Inference Race (DINOv3-L · 262k Tokens)
+## 19.1× Faster than FlashAttention-2 at 8K with Near-Identical Features
 
 To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in 0.96 s, 19.1× faster than FlashAttention-2 (18.43 s).** The patch-feature cosine similarity between MEROS `r=8` and FlashAttention-2 is over **`0.995`**. Vanilla Attention fails with **CUDA OOM** before layer 1:
 
