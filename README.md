@@ -162,58 +162,7 @@ To run inference on an **8K** image with **DINOv3-L**, **MEROS `r=8` finishes in
   </picture>
 </p>
 
-### Whole-Backbone Feature Extraction (DINOv3-B · Batch 1 · BF16 · NVIDIA B300)
-
-On DINOv3-B, **MEROS speeds up the entire forward pass by 2.93× at 1K and up to 19.4× at 8K over FlashAttention-2**, timed with CUDA graphs via `benchmarks/bench_backbone.py`:
-
-<div align="center">
-<table align="center">
-  <thead>
-    <tr>
-      <th rowspan="2" align="left">Method</th>
-      <th colspan="4" align="center">Whole-Backbone Speedup over FlashAttention-2 · DINOv3-B · B300</th>
-    </tr>
-    <tr>
-      <th align="center">1K (1024²)</th>
-      <th align="center">2K (2048²)</th>
-      <th align="center">4K (4096²)</th>
-      <th align="center">8K (8192²)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="left">Exact FlashAttention-4</td>
-      <td align="center">1.10×</td>
-      <td align="center">1.77×</td>
-      <td align="center">2.51×</td>
-      <td align="center">2.80×</td>
-    </tr>
-    <tr>
-      <td align="left"><strong>MEROS <code>r = 2</code></strong></td>
-      <td align="center">2.43×</td>
-      <td align="center">3.79×</td>
-      <td align="center">5.20×</td>
-      <td align="center">5.75×</td>
-    </tr>
-    <tr>
-      <td align="left"><strong>MEROS <code>r = 4</code></strong></td>
-      <td align="center">2.75×</td>
-      <td align="center">4.75×</td>
-      <td align="center">8.28×</td>
-      <td align="center">11.2×</td>
-    </tr>
-    <tr>
-      <td align="left"><strong>MEROS <code>r = 8</code></strong></td>
-      <td align="center"><strong>2.93×</strong></td>
-      <td align="center"><strong>5.35×</strong></td>
-      <td align="center"><strong>11.6×</strong></td>
-      <td align="center"><strong>19.4×</strong></td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-Across **14 pretrained ViT backbones**, MEROS `r = 8` runs **6.41× to 12.4× faster at 4K** and **13.9× to 20.2× faster at 8K** than FlashAttention-2, and **5.0× to 7.1× faster** than FlashAttention-4.
+On NVIDIA B300 (BF16, batch 1), MEROS `r = 8` accelerates full DINOv3-B inference by **2.93× at 1K** to **19.4× at 8K** over FlashAttention-2, and reaches **13.9× to 20.2× at 8K** across 14 frozen ViTs (5.0× to 7.1× over FlashAttention-4).
 
 ### High-Resolution Downstream Tasks
 
