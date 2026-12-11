@@ -91,11 +91,11 @@ On DINOv3-B running on NVIDIA B300, **MEROS speeds up global self-attention by 4
 
 ---
 
-## Native 4K Video Depth Estimation
+## Speed Up Depth Pro 2 for High-Resolution Video Depth Estimation
 
-On native **4K video** (4096×2304) on one NVIDIA H200, **MEROS runs Depth Pro 2-H+ at 706 ms per frame, compared with 4,601 ms for FlashAttention-2**, a **6.5× speedup**.
+On native **4K video** (4096×2304) on one NVIDIA H200, **MEROS runs Depth Pro 2-H+ at 706 ms per frame, compared with 4,601 ms for FlashAttention-2**, a **6.5× speedup** with visually lossless depth.
 
-https://github.com/user-attachments/assets/956b3556-af05-419e-8a9c-15b664456a3e
+https://github.com/user-attachments/assets/74563b03-ec59-4a3b-88ff-baad5df4f63e
 
 **MEROS for video depth.** Depth Pro 2 also attends across frames, through a key-value cache of the previous frames. MEROS accelerates every encoder block, the cross-frame blocks included, with no retraining, on Blackwell, Hopper and other CUDA GPUs. See [`depth_pro_2/`](depth_pro_2/README.md):
 
@@ -105,11 +105,11 @@ python depth_pro_2/demo.py --video your_clip.mp4 --output demo.mp4
 ```
 
 <details>
-<summary><b>More 4K video depth comparisons on NVIDIA B300:</b> subway hall (554 ms vs. 4,074 ms per frame, 7.3×) &amp; ballet (555 ms vs. 4,075 ms per frame, 7.3×)</summary>
+<summary><b>More video depth comparisons on NVIDIA B300:</b> subway hall (554 ms vs. 4,074 ms per frame, 7.3×) &amp; ballet (555 ms vs. 4,075 ms per frame, 7.3×)</summary>
 
-https://github.com/user-attachments/assets/e071d759-1f3d-4020-840e-ad1f8918bef2
+https://github.com/user-attachments/assets/c06b2a36-e5c9-46e1-a8a1-540e7afb35a1
 
-https://github.com/user-attachments/assets/0157379d-7e1d-4e08-85c8-f78d10af62ab
+https://github.com/user-attachments/assets/62d2a7b0-f3e8-4a17-b92b-919861fa0e17
 
 </details>
 
